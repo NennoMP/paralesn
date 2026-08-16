@@ -69,8 +69,8 @@ def binary_operator(
 ):
     # https://github.com/i404788/s5-pytorch/blob/
     # 74e2fdae00b915a62c914bf3615c0b8a4279eb84/s5/s5_model.py
-    """
-    Binary operator for parallel scan of linear recurrence. Assumes a diagonal matrix A.
+    """Binary operator for parallel scan of linear recurrence. Assumes a diagonal matrix
+    A.
 
     Args:
         q_i: tuple containing A_i and Bu_i at position i       (P,), (P,)
@@ -86,7 +86,7 @@ def binary_operator(
 
 
 def associative_scan(elems, operator=binary_operator, axis=0, reverse=False):
-    """PyTorch impementation of JAX's jax.lax.associative_scan."""
+    """PyTorch implementation of JAX's jax.lax.associative_scan."""
     if not callable(operator):
         raise TypeError("lax.associative_scan: fn argument should be callable.")
     elems_flat, tree = tree_flatten(elems)

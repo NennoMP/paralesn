@@ -6,7 +6,6 @@ __all__ = [
 ]
 
 
-import numpy as np
 import torch
 from torch import Tensor
 
@@ -19,10 +18,10 @@ def init_input_matrix(
 ) -> Tensor:
     """Initialize a (`M`, `N`) complex-valued, dense matrix.
 
-    The matrix is initialized uniformly in the range [-1, 1] and then scaled by 
-    `lambdas`, a vector containing the eigenvalues of the reservoir diagonal recurrent 
-    weight matrix. Specifically, the scalings are computed as `sqrt(1 - |lambda_i|^2)`  
-    for each eigenvalue `lambda_i`, which ensures that the input weights are 
+    The matrix is initialized uniformly in the range [-1, 1] and then scaled by
+    `lambdas`, a vector containing the eigenvalues of the reservoir diagonal recurrent
+    weight matrix. Specifically, the scalings are computed as `sqrt(1 - |lambda_i|^2)`
+    for each eigenvalue `lambda_i`, which ensures that the input weights are
     appropriately scaled to maintain stability in the reservoir dynamics.
 
     Parameters
@@ -32,21 +31,22 @@ def init_input_matrix(
     N : int
         Number of columns.
     lambdas : Tensor
-        Eigenvalues (i.e., diagonal elements) of the reservoir diagonal recurrent 
+        Eigenvalues (i.e., diagonal elements) of the reservoir diagonal recurrent
         weight matrix.
     return_scaling : bool, optional, default=False
-        If True, the scaling factor is returned. Useful for ring topology reservoirs.
-        
+        If True, the real-valued scaling factor of shape (1, `N`) is returned instead of
+        the matrix. Useful for ring topology reservoirs, which only need the scaling.
+
     Returns
     -------
     Tensor
         A (`M`, `N`) complex-valued tensor containing the initialized fully-connected
-        matrix.
+        matrix, or a (1, `N`) real-valued tensor if `return_scaling` is True.
     """
     W = torch.zeros((M, N), dtype=torch.complex64).uniform_(-1, 1)
 
     # scale by sqrt(1 - |lambda_i|^2)
-    scaling = torch.sqrt(1 - torch.abs(lambdas) ** 2).reshape(1, -1) # (N, 1)
+    scaling = torch.sqrt(1 - torch.abs(lambdas) ** 2).reshape(1, -1)  # (1, N)
     if return_scaling:
         return scaling
     W *= scaling
@@ -62,12 +62,12 @@ def init_diag_matrix(
 ) -> Tensor:
     """Initialize a (`M`, `M`) complex-valued, diagonal matrix.
 
-    The diagonal elements are sampled in a desired subspace of the complex plane, which 
-    makes it easy to control the eigenvalues of the matrix. The magnitudes of the 
-    eigenvalues are sampled in the range specified by `rho`, and the angles of the 
-    eigenvalues are sampled in the range specified by `phase`. Then, to account for 
-    leakage, the eigenvalues are shifted towards 1 by a factor of `leaky`. The matrix 
-    is stored as a 1D vector of shape (`M`,), as we are only interested in the 
+    The diagonal elements are sampled in a desired subspace of the complex plane, which
+    makes it easy to control the eigenvalues of the matrix. The magnitudes of the
+    eigenvalues are sampled in the range specified by `rho`, and the angles of the
+    eigenvalues are sampled in the range specified by `phase`. Then, to account for
+    leakage, the eigenvalues are shifted towards 1 by a factor of `leaky`. The matrix
+    is stored as a 1D vector of shape (`M`,), as we are only interested in the
     non-zero, diagonal elements.
 
     Parameters
@@ -77,10 +77,10 @@ def init_diag_matrix(
     leaky : float
         Leaky rate, used to shift the center of the eigenvalues.
     rho : tuple[float, float]
-        A tuple of the form (rho_min, rho_max) specifying the desired range of the 
+        A tuple of the form (rho_min, rho_max) specifying the desired range of the
         radius (magnitude) of the eigenvalues.
     phase : tuple[float, float]
-        A tuple of the form (phase_min, phase_max) specifying the desired range of the 
+        A tuple of the form (phase_min, phase_max) specifying the desired range of the
         phase (angle) of the eigenvalues, in radians.
 
     Returns
@@ -90,7 +90,7 @@ def init_diag_matrix(
     """
     rho_min, rho_max = rho
     phase_min, phase_max = phase
-    
+
     # radii (magnitudes)
     radii = torch.sqrt(torch.zeros(M).uniform_(rho_min**2, rho_max**2))
     # phases (angles)
@@ -103,12 +103,11 @@ def init_conv1d(
     shape: tuple[int, ...],
     scaling: float,
 ) -> Tensor:
-    """
-    Initialize a complex-valued, 1D convolutional kernel.
-    
+    """Initialize a complex-valued, 1D convolutional kernel.
+
     The kernel is initialized uniformly in the range [-1, 1] and then scaled by the
     specified `scaling` factor. Then, the kernel is normalized to have a unit
-    norm, useful for ensuring that the convolution operation does not 
+    norm, useful for ensuring that the convolution operation does not
     disproportionately amplify or attenuate the input signal.
 
     Parameters
@@ -135,14 +134,13 @@ def init_bias(
     """Initialize a (`M`,) complex-valued bias vector.
 
     The bias vector is initialized uniformly in the range [-`scaling`, `scaling`].
-    specified `scaling` factor.
 
     Parameters
     ----------
     M : int
         Size of the bias vector.
     scaling : float
-        Scaling factor for the bias
+        Scaling factor for the bias.
 
     Returns
     -------

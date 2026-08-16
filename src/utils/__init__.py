@@ -6,6 +6,7 @@ __all__ = [
     "init_input_matrix",
 ]
 
+from src.utils._associative_scan import associative_scan
 from src.utils._initialization import (
     init_bias,
     init_conv1d,

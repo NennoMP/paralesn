@@ -33,16 +33,14 @@ conda activate paralesn
 pip install -e .
 ```
 
-## Experiments
-TODO
-
 ## Citation
 If you use the model or code in this repository, consider citing our paper:
 ```
-@article{pinna2026paralesn,
+@inproceedings{pinna2026paralesn,
   title={ParalESN: Enabling parallel information processing in Reservoir Computing},
   author={Pinna, Matteo and Lagomarsini, Giacomo and Ceni, Andrea and Gallicchio, Claudio},
-  journal={arXiv preprint arXiv:2601.22296},
-  year={2026}
+  booktitle={International Conference on Machine Learning},
+  year={2026},
+  organization={PMLR}
 }
 ```
