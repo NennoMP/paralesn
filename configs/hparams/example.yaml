@@ -1,0 +1,15 @@
+# Example hyperparameters of a (shallow) ParalESN, in the flat format accepted by
+# `src.paralesn.build_paralesn` (see `configs/sweeps/` for the deep variant's keys).
+# `n_units` defaults to the paper's reservoir size of the benchmark; add `reg` to
+# fix the readout regularization instead of selecting it on the validation split.
+
+n_layers: 1
+leaky: 0.9
+rho_min: 0.5
+rho_max: 0.9
+phase_min: 0.0
+phase_max: 3.141592653589793
+bias_scaling: 0.1
+mix_scaling: 1.0
+mix_bias_scaling: 0.0
+kernel_size: 3

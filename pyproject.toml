@@ -18,17 +18,21 @@ dependencies = [
     "notebook==7.2.3",
     "numpy==2.0.2",
     "pandas==2.2.3",
+    "pyyaml>=6.0",
     "scikit-learn==1.5.2",
     "scipy==1.14.1",
+    "threadpoolctl>=3.5",
     "torch==2.5.1",
     "torchvision==0.20.1",
     "tqdm==4.67.1",
+    "wandb>=0.19",
 ]
 
 [project.optional-dependencies]
 dev = [
     "ruff>=0.12.0",
     "pre-commit",
+    "pytest",
 ]
 
 [build-system]

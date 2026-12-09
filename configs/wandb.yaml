@@ -1,0 +1,12 @@
+# Weights & Biases settings for model selection (`src/tuning`, `scripts/tune.py`).
+#
+# 1. Authenticate once with `wandb login` (or export WANDB_API_KEY). Never put API
+#    keys in this file.
+# 2. Set `entity` to your username or team (null = default entity of your account).
+# 3. Each benchmark logs to its own project, named "<project_prefix>-<dataset>".
+#
+# The environment variables WANDB_ENTITY and WANDB_PROJECT_PREFIX, if set, override
+# the values below.
+
+entity: null
+project_prefix: paralesn

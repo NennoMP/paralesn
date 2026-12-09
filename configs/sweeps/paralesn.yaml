@@ -1,0 +1,25 @@
+# Search space of (shallow) ParalESN, from Table 9 of the paper.
+#
+# `sweep` is a Weights & Biases sweep configuration; its `metric` and the fixed
+# parameters (`n_units`, ...) are filled in by `src.tuning.Tuner`. `alphas` are the
+# readout regularization strengths, all evaluated within every run (the best one on
+# the validation split is logged as `reg`). (min, max) ranges sampled with min > max
+# are clamped to min = max when building the model.
+
+alphas: [0, 0.01, 0.1, 1, 10, 100]
+
+sweep:
+  method: bayes
+  parameters:
+    n_layers: {value: 1}
+    # reservoir
+    leaky: {values: [0.1, 0.5, 0.9, 1]}
+    bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
+    rho_min: {values: [0, 0.1, 0.5, 0.9]}
+    rho_max: {values: [0.1, 0.5, 0.9]}
+    phase_min: {values: [0, 1.5707963267948966, 3.141592653589793, 6.283185307179586]}
+    phase_max: {values: [1.5707963267948966, 3.141592653589793, 6.283185307179586]}
+    # mixer
+    mix_scaling: {values: [0.01, 0.1, 1, 10]}
+    mix_bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
+    kernel_size: {values: [3, 5, 7, 9]}
