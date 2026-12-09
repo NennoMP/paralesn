@@ -77,10 +77,17 @@ class Solver(ABC):
         -------
         dict[str, float]
             Metrics keyed as `<split>_<metric>`.
+
+        Raises
+        ------
+        FloatingPointError
+            If the predictions on a split are not finite.
         """
         results = {}
         for split, (states, targets) in features.items():
             preds = predict(states).reshape(targets.shape)
+            if not np.isfinite(preds).all():
+                raise FloatingPointError(f"Non-finite predictions on `{split}`.")
             for metric in self.metrics:
                 results[f"{split}_{metric}"] = METRICS[metric](targets, preds)
         return results
@@ -258,9 +265,14 @@ class RidgeSolver(Solver):
         features.pop("trainval", None)
 
         results = {}
-        for alpha in self.alphas:
-            estimator = Ridge if is_regression else RidgeClassifier
-            readout = estimator(alpha=alpha, solver="svd").fit(fit_states, fit_targets)
-            results[alpha] = self._score(features, readout.predict)
+        estimator = Ridge if is_regression else RidgeClassifier
+        # NumPy < 2.3 built against Apple Accelerate raises spurious floating-point
+        # warnings in matmul on recent Apple chips; real failures are caught in
+        # `_score`, which checks that the predictions are finite
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            for alpha in self.alphas:
+                readout = estimator(alpha=alpha, solver="svd")
+                readout.fit(fit_states, fit_targets)
+                results[alpha] = self._score(features, readout.predict)
 
         return results
