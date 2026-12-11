@@ -11,25 +11,25 @@ sweep:
   parameters:
     n_layers: {values: [2, 3, 4, 5]}
     concat: {values: [false, true]}
-    # first reservoir
+    # first reservoir (layer 1)
     leaky: {values: [0.1, 0.5, 0.9, 1]}
     bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
     rho_min: {values: [0, 0.1, 0.5, 0.9]}
     rho_max: {values: [0.1, 0.5, 0.9]}
     phase_min: {values: [0, 1.5707963267948966, 3.141592653589793, 6.283185307179586]}
     phase_max: {values: [1.5707963267948966, 3.141592653589793, 6.283185307179586]}
-    # first mixer
+    # first mixer (layer 1)
     mix_scaling: {values: [0.01, 0.1, 1, 10]}
     mix_bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
     kernel_size: {values: [3, 5, 7, 9]}
-    # subsequent reservoirs
+    # subsequent reservoirs (layers > 1)
     inter_leaky: {values: [0.1, 0.5, 0.9, 1]}
     inter_bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
     inter_rho_min: {values: [0, 0.1, 0.5, 0.9]}
     inter_rho_max: {values: [0.1, 0.5, 0.9]}
     inter_phase_min: {values: [0, 1.5707963267948966, 3.141592653589793, 6.283185307179586]}
     inter_phase_max: {values: [1.5707963267948966, 3.141592653589793, 6.283185307179586]}
-    # subsequent mixers
+    # subsequent mixers (layers > 1)
     inter_mix_scaling: {values: [0.01, 0.1, 1, 10]}
     inter_mix_bias_scaling: {values: [0, 0.01, 0.1, 1, 10]}
     inter_kernel_size: {values: [3, 5, 7, 9]}
