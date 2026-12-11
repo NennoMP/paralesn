@@ -1,0 +1,15 @@
+# ParalESN (shallow) on SinMem20, selected on validation NRMSE with a search over
+# the space of `configs/sweeps/paralesn.yaml`.
+# Test NRMSE over 10 runs: 0.364 ± 0.001 (paper, Table 1: 0.37 ± 0.00).
+
+n_layers: 1
+leaky: 1
+rho_min: 0.9
+rho_max: 0.9
+phase_min: 3.141592653589793  # pi
+phase_max: 6.283185307179586  # 2 pi
+bias_scaling: 10
+mix_scaling: 0.01
+mix_bias_scaling: 1
+kernel_size: 3
+reg: 1

@@ -11,6 +11,7 @@ from sklearn.preprocessing import LabelEncoder
 from torch.utils.data import TensorDataset
 
 from src.data._containers import ClassificationData
+from src.data._paths import DATA_DIR
 
 
 def _stratified_split(
@@ -48,7 +49,7 @@ def _stratified_split(
 
 def load_ucr(
     name: str,
-    root: str | Path = "data",
+    root: str | Path = DATA_DIR,
     val_split: float = 0.3,
     seed: int = 42,
 ) -> ClassificationData:
@@ -61,8 +62,8 @@ def load_ucr(
     ----------
     name : str
         Name of the dataset in the archive (e.g., `FordA`, `Blink`).
-    root : str | Path, optional, default="data"
-        Root directory of the datasets.
+    root : str | Path, optional, default=DATA_DIR
+        Directory where the archive is downloaded (under `ucr/`).
     val_split : float, optional, default=0.3
         Fraction of the training data held out for validation.
     seed : int, optional, default=42

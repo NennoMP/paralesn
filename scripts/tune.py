@@ -32,7 +32,6 @@ def main() -> None:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--log-carbon", action="store_true")
     parser.add_argument("--thread-limit", type=int)
-    parser.add_argument("--root", default="data", help="Root directory of the data.")
     args = parser.parse_args()
 
     sweep, alphas = load_sweep(args.sweep)
@@ -40,7 +39,7 @@ def main() -> None:
         args.dataset, alphas=alphas, device=args.device, batch_size=args.batch_size
     )
     tuner = Tuner(
-        data=load_dataset(args.dataset, root=args.root),
+        data=load_dataset(args.dataset),
         solver=solver,
         wandb_config=WandbConfig.load(args.wandb_config),
         fixed_hparams={"n_units": args.n_units or DATASETS[args.dataset].n_units},

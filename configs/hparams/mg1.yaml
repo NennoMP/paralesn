@@ -1,0 +1,15 @@
+# ParalESN (shallow) on Mackey-Glass with horizon 1 (MG), selected on validation
+# NRMSE with a search over the space of `configs/sweeps/paralesn.yaml`.
+# Test NRMSE over 10 runs: 2.80e-04 ± 1.8e-05 (paper, Table 2: 2.8e-4 ± 0.2e-4).
+
+n_layers: 1
+leaky: 0.9
+rho_min: 0.9
+rho_max: 0.9
+phase_min: 3.141592653589793  # pi
+phase_max: 6.283185307179586  # 2 pi
+bias_scaling: 0.01
+mix_scaling: 1
+mix_bias_scaling: 0.1
+kernel_size: 9
+reg: 0

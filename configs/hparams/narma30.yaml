@@ -1,0 +1,15 @@
+# ParalESN (shallow) on NARMA30, selected on validation NRMSE with a search over
+# the space of `configs/sweeps/paralesn.yaml`.
+# Test NRMSE over 10 runs: 0.1021 ± 0.0003 (paper, Table 2: 0.102 ± 0.001).
+
+n_layers: 1
+leaky: 1
+rho_min: 0.9
+rho_max: 0.9
+phase_min: 0.0
+phase_max: 6.283185307179586  # 2 pi
+bias_scaling: 10
+mix_scaling: 0.1
+mix_bias_scaling: 0.01
+kernel_size: 3
+reg: 0

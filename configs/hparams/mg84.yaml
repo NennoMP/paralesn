@@ -1,0 +1,15 @@
+# ParalESN (shallow) on MG84, selected on validation NRMSE with a search over
+# the space of `configs/sweeps/paralesn.yaml`.
+# Test NRMSE over 10 runs: 0.080 ± 0.007 (paper, Table 2: 0.074 ± 0.004).
+
+n_layers: 1
+leaky: 0.1
+rho_min: 0.1
+rho_max: 0.9
+phase_min: 3.141592653589793  # pi
+phase_max: 6.283185307179586  # 2 pi
+bias_scaling: 0
+mix_scaling: 10
+mix_bias_scaling: 0.01
+kernel_size: 3
+reg: 0

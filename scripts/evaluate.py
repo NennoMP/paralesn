@@ -51,7 +51,6 @@ def main() -> None:
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--log-carbon", action="store_true")
     parser.add_argument("--thread-limit", type=int)
-    parser.add_argument("--root", default="data", help="Root directory of the data.")
     parser.add_argument("--output", default="results", help="Output directory.")
     args = parser.parse_args()
 
@@ -80,7 +79,7 @@ def main() -> None:
 
     summary = evaluate(
         hparams,
-        load_dataset(args.dataset, root=args.root),
+        load_dataset(args.dataset),
         solver,
         n_runs=args.n_runs,
         seed=args.seed,

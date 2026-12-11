@@ -5,7 +5,6 @@ __all__ = ["DATASETS", "DatasetSpec", "load_dataset"]
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
-from pathlib import Path
 
 from src.data._classification import load_ucr
 from src.data._containers import ClassificationData, RegressionData
@@ -29,7 +28,7 @@ class DatasetSpec:
         Either `regression` (memory-based and forecasting tasks) or
         `classification`.
     loader : Callable[..., RegressionData | ClassificationData]
-        Function loading the benchmark; it accepts the `root` keyword argument.
+        Function loading the benchmark.
     metrics : tuple[str, ...]
         Metrics reported for the benchmark. The first one is used for model
         selection.
@@ -74,21 +73,16 @@ DATASETS: dict[str, DatasetSpec] = {
 }
 
 
-def load_dataset(
-    name: str,
-    root: str | Path = "data",
-    **kwargs,
-) -> RegressionData | ClassificationData:
+def load_dataset(name: str, **kwargs) -> RegressionData | ClassificationData:
     """Load a benchmark by name, generating or downloading it if needed.
 
     Parameters
     ----------
     name : str
         Name of the benchmark, one of the keys of `DATASETS`.
-    root : str | Path, optional, default="data"
-        Root directory of the datasets.
 
-    Any additional keyword argument is forwarded to the benchmark's loader.
+    Any additional keyword argument (e.g., `root` or `washout`) is forwarded to the
+    benchmark's loader.
 
     Returns
     -------
@@ -102,4 +96,4 @@ def load_dataset(
     """
     if name not in DATASETS:
         raise ValueError(f"Invalid dataset: {name}. Options are {sorted(DATASETS)}.")
-    return DATASETS[name].loader(root=root, **kwargs)
+    return DATASETS[name].loader(**kwargs)

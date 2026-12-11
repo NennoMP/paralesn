@@ -45,13 +45,14 @@ configs/
 ├── wandb.yaml             # Weights & Biases entity / project naming for model selection
 ├── sweeps/                # search spaces (Table 9) of shallow and deep ParalESN
 └── hparams/               # hyperparameter configurations to evaluate
+datasets/                  # series used in the paper (ctXOR, SinMem, MG, NARMA, ETT)
 notebooks/
 ├── forecasting.ipynb      # memory-based and forecasting tasks (Tables 1-2)
 └── classification.ipynb   # time series classification (Table 3)
 scripts/                   # command-line entry points (data, evaluation, tuning)
 src/
 ├── paralesn/              # the model
-├── data/                  # generation, download, preprocessing and loading of the benchmarks
+├── data/                  # loading, generation, download and preprocessing of the benchmarks
 ├── training/              # readout solvers, metrics and multi-run evaluation
 ├── tuning/                # model selection with Weights & Biases sweeps
 └── utils/
@@ -60,20 +61,23 @@ tests/
 
 ## Data
 The memory-based, forecasting and time series classification benchmarks of the paper
-are available by name through `src.data.load_dataset`, and are generated or downloaded
-into `data/` on first use:
+are available by name through `src.data.load_dataset`:
 
 | Group | Benchmarks | Source |
 | --- | --- | --- |
-| Memory-based | `memcap`, `ctxor5`, `ctxor10`, `sinmem10`, `sinmem20` | generated |
-| Forecasting | `lorenz25`, `lorenz50`, `mg1`, `mg84`, `narma10`, `narma30` | generated |
-| Forecasting | `etth1`, `etth2`, `ettm1`, `ettm2` | [ETDataset](https://github.com/zhouhaoyi/ETDataset) |
-| Time series classification | `blink`, `faultdetectiona`, `forda`, `fordb`, `starlightcurves` | [UCR/UEA archive](https://www.timeseriesclassification.com) |
+| Memory-based | `ctxor5`, `ctxor10`, `sinmem10`, `sinmem20` | `datasets/memory/` |
+| Memory-based | `memcap` | generated |
+| Forecasting | `mg1`, `mg84`, `narma10`, `narma30` | `datasets/forecasting/` |
+| Forecasting | `etth1`, `etth2`, `ettm1`, `ettm2` | `datasets/forecasting/` ([ETDataset](https://github.com/zhouhaoyi/ETDataset)) |
+| Forecasting | `lorenz25`, `lorenz50` | generated |
+| Time series classification | `blink`, `faultdetectiona`, `forda`, `fordb`, `starlightcurves` | downloaded ([UCR/UEA archive](https://www.timeseriesclassification.com)) |
 
-Synthetic series are generated from a fixed seed following Appendix E of the paper, and
-cached so that every run sees the same data. To prepare everything upfront:
+The series shipped in `datasets/` are exactly those used in the paper. The memory
+capacity and Lorenz96 series are generated from a fixed seed following Appendix E of
+the paper, and the UCR/UEA datasets are downloaded; both are cached in `data/` on first
+use. To prepare them upfront:
 ```
-python -m scripts.prepare_data            # or e.g. `python -m scripts.prepare_data narma10 forda`
+python -m scripts.prepare_data            # or e.g. `python -m scripts.prepare_data lorenz25 forda`
 ```
 
 ## Evaluation
