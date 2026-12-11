@@ -10,6 +10,7 @@ repos:
       # list of supported hooks: https://pre-commit.com/hooks.html
       - id: check-added-large-files
         args: ["--maxkb=1000"] # 1MB
+        exclude: ^datasets/
         require_serial: true
       - id: check-ast
         require_serial: true
@@ -64,5 +65,5 @@ repos:
         additional_dependencies:
           - tomli
         args:
-          - --skip=assets/**,data/**
+          - --skip=assets/**,data/**,datasets/**
         require_serial: true

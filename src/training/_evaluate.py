@@ -7,7 +7,6 @@ from typing import Any
 
 import numpy as np
 import torch.nn as nn
-from threadpoolctl import threadpool_limits
 
 from src.data import ClassificationData, RegressionData
 from src.paralesn import build_paralesn
@@ -41,9 +40,8 @@ def summarize(
     Returns
     -------
     dict[str, Any]
-        Selected regularization strength under `reg`, plus
-        mean and standard deviation of every metric and measure, keyed as
-        `<name>` and `<name>_std`.
+        Selected regularization strength under `reg`, plus mean and standard
+        deviation of every metric and measure, keyed as `<name>` and `<name>_std`.
     """
     stats = {}
     for reg in runs[0]:
@@ -71,15 +69,13 @@ def evaluate(
     data: RegressionData | ClassificationData,
     solver: Solver,
     n_runs: int = 10,
-    seed: int = 0,
     model_fn: Callable[[dict[str, Any]], nn.Module] = build_paralesn,
     log_carbon: bool = False,
-    thread_limit: int | None = None,
     verbose: bool = True,
 ) -> dict[str, Any]:
     """Evaluate a hyperparameter configuration over `n_runs` random initializations.
 
-    Run `i` seeds every random number generator with `seed + i`, builds a model with
+    Run `i` seeds every random number generator with `i`, builds a model with
     `model_fn` and fits the readout with `solver`. Results are then averaged with
     `summarize`.
 
@@ -93,15 +89,10 @@ def evaluate(
         The solver fitting and evaluating the readout.
     n_runs : int, optional, default=10
         Number of random initializations.
-    seed : int, optional, default=0
-        Seed of the first run.
     model_fn : Callable[[dict[str, Any]], nn.Module], optional, default=build_paralesn
         Function building a model from the hyperparameters.
     log_carbon : bool, optional, default=False
         Whether to measure duration, energy and emissions of each run.
-    thread_limit : int, optional, default=None
-        Maximum number of threads used by BLAS libraries (e.g., for the readout).
-        If None, no limit is applied.
     verbose : bool, optional, default=True
         Whether to print the results of each run.
 
@@ -114,9 +105,9 @@ def evaluate(
 
     runs, measures = [], []
     for i in range(n_runs):
-        set_seed(seed + i)
+        set_seed(i)
         model = model_fn(hparams)
-        with threadpool_limits(limits=thread_limit), track_emissions(log_carbon) as m:
+        with track_emissions(log_carbon) as m:
             results = solver.run(model, data)
         runs.append(results)
         measures.append(m)

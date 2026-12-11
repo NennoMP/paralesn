@@ -6,11 +6,13 @@ on:
   push:
     branches: [ main ]
     paths-ignore:
-    - 'assets/**, data/**, experiments/results/**'
+    - 'assets/**'
+    - 'datasets/**'
   pull_request:
     branches: [ main ]
     paths-ignore:
-    - 'assets/**, data/**, experiments/results/**'
+    - 'assets/**'
+    - 'datasets/**'
 
 jobs:
   code-quality:

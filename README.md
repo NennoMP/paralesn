@@ -32,11 +32,10 @@ conda create -n paralesn python=3.12
 conda activate paralesn
 pip install -e .
 ```
-For development (linting, tests), install the extras and the git hooks:
+For development (linting, formatting), install the extras and the git hooks:
 ```
 pip install -e ".[dev]"
 pre-commit install
-pytest tests
 ```
 
 ## Repository structure
@@ -56,7 +55,6 @@ src/
 ├── training/              # readout solvers, metrics and multi-run evaluation
 ├── tuning/                # model selection with Weights & Biases sweeps
 └── utils/
-tests/
 ```
 
 ## Data
@@ -100,7 +98,7 @@ print(results["test_nrmse"], results["test_nrmse_std"])
 ```
 The same is available from the command line, saving results to `results/`:
 ```
-python -m scripts.evaluate narma10 --hparams configs/hparams/example.yaml
+python -m scripts.evaluate narma10 --hparams configs/hparams/narma10.yaml
 ```
 The notebooks in `notebooks/` run this evaluation over all benchmarks of a task class
 and summarize the results in a table. They read the hyperparameters of each benchmark
@@ -121,11 +119,14 @@ parallel or to resume it):
 python -m scripts.tune narma10 --sweep configs/sweeps/paralesn.yaml --count 500
 python -m scripts.tune narma10 --sweep configs/sweeps/paralesn_deep.yaml --count 500
 ```
-and evaluate the best configuration found (fixing its selected `reg`):
+To evaluate the best configuration found, copy its hyperparameters and selected `reg`
+from the Weights & Biases project into a YAML file and run, e.g.:
 ```
-python -m scripts.evaluate narma10 --from-wandb --log-carbon
-python -m scripts.evaluate forda --from-wandb --fit-on trainval --log-carbon
+python -m scripts.evaluate narma10 --hparams configs/hparams/narma10.yaml --log-carbon
+python -m scripts.evaluate forda --hparams <file> --fit-on trainval --log-carbon
 ```
+`--log-carbon` additionally measures duration, energy and emissions with
+[CodeCarbon](https://codecarbon.io).
 
 ## Citation
 If you use the model or code in this repository, consider citing our paper:

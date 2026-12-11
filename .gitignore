@@ -211,3 +211,9 @@ __marimo__/
 /results/
 wandb/
 emissions.csv
+
+# Tests are kept locally and never published
+/tests/
+
+# macOS
+.DS_Store
